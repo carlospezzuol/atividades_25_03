@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IF ELSE — Aprovado / Reprovado</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; padding: 2rem; }
+  h1 { color: #fbbf24; margin-bottom: 2rem; font-size: 1.5rem; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 1.5rem; max-width: 420px; }
+  label { display: block; margin-bottom: 0.3rem; color: #94a3b8; font-size: 0.875rem; }
+  input { width: 100%; padding: 0.6rem 0.8rem; background: #0f172a; border: 1px solid #334155; border-radius: 8px; color: #e2e8f0; font-size: 1rem; margin-bottom: 0.8rem; }
+  button { background: #d97706; color: white; border: none; padding: 0.7rem 1.5rem; border-radius: 8px; cursor: pointer; font-size: 1rem; width: 100%; }
+  button:hover { background: #fbbf24; color: #0f172a; }
+  .result { margin-top: 1rem; padding: 0.8rem; border-radius: 8px; font-weight: bold; text-align: center; display: none; }
+  .ok { background: #064e3b; color: #34d399; border: 1px solid #059669; }
+  .no { background: #450a0a; color: #f87171; border: 1px solid #dc2626; }
+  .err { background: #3b1a1a; color: #fca5a5; border: 1px solid #ef4444; }
+  a.back { display: inline-block; margin-bottom: 1.5rem; color: #fbbf24; text-decoration: none; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<a class="back" href="../index.html">← Voltar ao índice</a>
+<h1>IF ELSE — Aprovado ou Reprovado</h1>
+<div class="card">
+  <label>Nota 1</label>
+  <input type="number" id="n1" placeholder="0 a 10" min="0" max="10" step="0.1">
+  <label>Nota 2</label>
+  <input type="number" id="n2" placeholder="0 a 10" min="0" max="10" step="0.1">
+  <label>Nota 3</label>
+  <input type="number" id="n3" placeholder="0 a 10" min="0" max="10" step="0.1">
+  <button onclick="calcular()">Verificar Resultado</button>
+  <div class="result" id="resultado"></div>
+</div>
+<script>
+function calcular() {
+  const n1 = parseFloat(document.getElementById('n1').value);
+  const n2 = parseFloat(document.getElementById('n2').value);
+  const n3 = parseFloat(document.getElementById('n3').value);
+  const el = document.getElementById('resultado');
+  el.style.display = 'block';
+  if (isNaN(n1) || isNaN(n2) || isNaN(n3)) { el.className = 'result err'; el.textContent = '⚠️ Preencha todas as notas!'; return; }
+  const media = (n1 + n2 + n3) / 3;
+  if (media >= 7) { el.className = 'result ok'; el.textContent = `✅ Aprovado! Média: ${media.toFixed(2)}`; }
+  else { el.className = 'result no'; el.textContent = `❌ Reprovado. Média: ${media.toFixed(2)}`; }
+}
+</script>
+</body>
+</html>

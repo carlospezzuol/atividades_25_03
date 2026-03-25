@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SWITCH CASE — Filmes, Músicas e Tema</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; padding: 2rem; }
+  h1 { color: #c084fc; margin-bottom: 2rem; font-size: 1.5rem; }
+  h2 { color: #a78bfa; margin-bottom: 1rem; font-size: 1.05rem; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 0.8rem; }
+  .item { background: #0f172a; border: 2px solid #334155; border-radius: 8px; padding: 0.6rem; cursor: pointer; font-size: 0.875rem; text-align: center; transition: all 0.2s; }
+  .item:hover { border-color: #8b5cf6; }
+  .item.sel { border-color: #8b5cf6; background: #2e1065; color: #c084fc; }
+  button { background: #7c3aed; color: white; border: none; padding: 0.7rem 1.5rem; border-radius: 8px; cursor: pointer; font-size: 1rem; width: 100%; margin-top: 0.5rem; }
+  button:hover { background: #c084fc; }
+  .result { margin-top: 1rem; padding: 0.8rem; border-radius: 8px; text-align: center; display: none; }
+  .ok { background: #2e1065; color: #c084fc; border: 1px solid #7c3aed; }
+  .err { background: #450a0a; color: #f87171; border: 1px solid #dc2626; }
+  a.back { display: inline-block; margin-bottom: 1.5rem; color: #c084fc; text-decoration: none; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<a class="back" href="../index.html">← Voltar ao índice</a>
+<h1>SWITCH CASE — Seleções</h1>
+
+<!-- Filmes -->
+<div class="card">
+  <h2>🎬 Exercício 1 — Estilo de Filme Favorito</h2>
+  <div class="grid" id="filmes-grid">
+    <div class="item" onclick="selecionarFilme(1,this)">1 - Ação</div>
+    <div class="item" onclick="selecionarFilme(2,this)">2 - Comédia</div>
+    <div class="item" onclick="selecionarFilme(3,this)">3 - Drama</div>
+    <div class="item" onclick="selecionarFilme(4,this)">4 - Terror</div>
+    <div class="item" onclick="selecionarFilme(5,this)">5 - Ficção Científica</div>
+    <div class="item" onclick="selecionarFilme(6,this)">6 - Romance</div>
+  </div>
+  <button onclick="confirmarFilme()">Confirmar Escolha</button>
+  <div class="result" id="res-filmes"></div>
+</div>
+
+<!-- Músicas -->
+<div class="card">
+  <h2>🎵 Exercício 2 — Gênero Musical Preferido</h2>
+  <div class="grid" id="musicas-grid">
+    <div class="item" onclick="selecionarMusica(1,this)">1 - Rock</div>
+    <div class="item" onclick="selecionarMusica(2,this)">2 - Pop</div>
+    <div class="item" onclick="selecionarMusica(3,this)">3 - Hip Hop</div>
+    <div class="item" onclick="selecionarMusica(4,this)">4 - Eletrônica</div>
+    <div class="item" onclick="selecionarMusica(5,this)">5 - Jazz</div>
+    <div class="item" onclick="selecionarMusica(6,this)">6 - Clássica</div>
+  </div>
+  <button onclick="confirmarMusica()">Confirmar Escolha</button>
+  <div class="result" id="res-musicas"></div>
+</div>
+
+<!-- Tema livre - TRPG -->
+<div class="card">
+  <h2>🎲 Exercício 3 — Tema Livre: Sistemas de TRPG</h2>
+  <div class="grid" id="tema-grid">
+    <div class="item" onclick="selecionarTema(1,this)">1 - D&D 5e</div>
+    <div class="item" onclick="selecionarTema(2,this)">2 - Call of Cthulhu</div>
+    <div class="item" onclick="selecionarTema(3,this)">3 - Pathfinder</div>
+    <div class="item" onclick="selecionarTema(4,this)">4 - Vampire: The Masquerade</div>
+    <div class="item" onclick="selecionarTema(5,this)">5 - Shadowrun</div>
+    <div class="item" onclick="selecionarTema(6,this)">6 - GURPS</div>
+  </div>
+  <button onclick="confirmarTema()">Confirmar Escolha</button>
+  <div class="result" id="res-tema"></div>
+</div>
+
+<script>
+let filmeEsc = null, musicaEsc = null, temaEsc = null;
+
+function selecionarFilme(n, el) {
+  document.querySelectorAll('#filmes-grid .item').forEach(i => i.classList.remove('sel'));
+  el.classList.add('sel'); filmeEsc = n;
+}
+function selecionarMusica(n, el) {
+  document.querySelectorAll('#musicas-grid .item').forEach(i => i.classList.remove('sel'));
+  el.classList.add('sel'); musicaEsc = n;
+}
+function selecionarTema(n, el) {
+  document.querySelectorAll('#tema-grid .item').forEach(i => i.classList.remove('sel'));
+  el.classList.add('sel'); temaEsc = n;
+}
+
+function confirmarFilme() {
+  const el = document.getElementById('res-filmes'); el.style.display = 'block';
+  if (!filmeEsc) { el.className='result err'; el.textContent='⚠️ Selecione uma opção!'; return; }
+  let estilo;
+  switch(filmeEsc) {
+    case 1: estilo='Ação'; break; case 2: estilo='Comédia'; break; case 3: estilo='Drama'; break;
+    case 4: estilo='Terror'; break; case 5: estilo='Ficção Científica'; break; case 6: estilo='Romance'; break;
+    default: estilo='Inválido';
+  }
+  el.className='result ok'; el.textContent=`🎬 Seu estilo de filme favorito é: ${estilo}`;
+}
+
+function confirmarMusica() {
+  const el = document.getElementById('res-musicas'); el.style.display = 'block';
+  if (!musicaEsc) { el.className='result err'; el.textContent='⚠️ Selecione uma opção!'; return; }
+  let genero;
+  switch(musicaEsc) {
+    case 1: genero='Rock'; break; case 2: genero='Pop'; break; case 3: genero='Hip Hop'; break;
+    case 4: genero='Eletrônica'; break; case 5: genero='Jazz'; break; case 6: genero='Clássica'; break;
+    default: genero='Inválido';
+  }
+  el.className='result ok'; el.textContent=`🎵 Seu gênero musical preferido é: ${genero}`;
+}
+
+function confirmarTema() {
+  const el = document.getElementById('res-tema'); el.style.display = 'block';
+  if (!temaEsc) { el.className='result err'; el.textContent='⚠️ Selecione uma opção!'; return; }
+  let msg;
+  switch(temaEsc) {
+    case 1: msg='D&D 5e é a porta de entrada perfeita para o TRPG. Explore masmorras e construa heróis épicos!'; break;
+    case 2: msg='Call of Cthulhu desafia sua sanidade. Investigue o desconhecido... se sobreviver!'; break;
+    case 3: msg='Pathfinder oferece profundidade mecânica incomparável. Domine o sistema e domine a mesa!'; break;
+    case 4: msg='Vampire: The Masquerade mergulha você em política, drama e a noite eterna. Seja a sombra!'; break;
+    case 5: msg='Shadowrun mistura cyberpunk com magia. Hacking, feitiços e corporações — o futuro é agora!'; break;
+    case 6: msg='GURPS é o sistema universal. Com ele, você pode jogar qualquer cenário imaginável!'; break;
+    default: msg='Opção inválida.';
+  }
+  el.className='result ok'; el.textContent=`🎲 ${msg}`;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SWITCH CASE — Formas de Pagamento</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; padding: 2rem; }
+  h1 { color: #34d399; margin-bottom: 2rem; font-size: 1.5rem; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 1.5rem; }
+  label { display: block; margin-bottom: 0.3rem; color: #94a3b8; font-size: 0.875rem; }
+  input { width: 100%; padding: 0.6rem 0.8rem; background: #0f172a; border: 1px solid #334155; border-radius: 8px; color: #e2e8f0; font-size: 1rem; margin-bottom: 0.8rem; }
+  .opcoes { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.6rem; margin-bottom: 0.8rem; }
+  .opcao { background: #0f172a; border: 2px solid #334155; border-radius: 8px; padding: 0.8rem; cursor: pointer; text-align: center; transition: all 0.2s; font-size: 0.85rem; }
+  .opcao:hover { border-color: #10b981; }
+  .opcao.selecionado { border-color: #10b981; background: #064e3b; color: #34d399; }
+  .opcao .badge { display: block; margin-top: 0.3rem; font-size: 0.75rem; color: #6ee7b7; }
+  button { background: #059669; color: white; border: none; padding: 0.7rem 1.5rem; border-radius: 8px; cursor: pointer; font-size: 1rem; width: 100%; }
+  button:hover { background: #34d399; color: #0f172a; }
+  .result { margin-top: 1rem; padding: 0.8rem; border-radius: 8px; font-weight: bold; text-align: center; display: none; }
+  .ok { background: #064e3b; color: #34d399; border: 1px solid #059669; }
+  .err { background: #3b1a1a; color: #fca5a5; border: 1px solid #ef4444; }
+  a.back { display: inline-block; margin-bottom: 1.5rem; color: #34d399; text-decoration: none; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<a class="back" href="../index.html">← Voltar ao índice</a>
+<h1>SWITCH CASE — Calculadora de Pagamento</h1>
+<div class="card">
+  <label>Valor total da compra (R$)</label>
+  <input type="number" id="valor" placeholder="Ex: 150.00" step="0.01">
+  <label>Forma de pagamento</label>
+  <div class="opcoes">
+    <div class="opcao" onclick="selecionar(1, this)">💵 Dinheiro/PIX<span class="badge">10% de desconto</span></div>
+    <div class="opcao" onclick="selecionar(2, this)">💳 Débito<span class="badge">5% de desconto</span></div>
+    <div class="opcao" onclick="selecionar(3, this)">💳 Crédito<span class="badge">Sem desconto</span></div>
+  </div>
+  <button onclick="calcular()">Calcular Valor Final</button>
+  <div class="result" id="resultado"></div>
+</div>
+<script>
+let opcaoSelecionada = null;
+function selecionar(n, el) {
+  document.querySelectorAll('.opcao').forEach(o => o.classList.remove('selecionado'));
+  el.classList.add('selecionado');
+  opcaoSelecionada = n;
+}
+function calcular() {
+  const valor = parseFloat(document.getElementById('valor').value);
+  const el = document.getElementById('resultado');
+  el.style.display = 'block';
+  if (isNaN(valor) || valor <= 0) { el.className = 'result err'; el.textContent = '⚠️ Informe um valor válido!'; return; }
+  if (!opcaoSelecionada) { el.className = 'result err'; el.textContent = '⚠️ Selecione uma forma de pagamento!'; return; }
+  let desconto = 0, forma = '';
+  switch (opcaoSelecionada) {
+    case 1: desconto = 0.10; forma = 'Dinheiro/PIX'; break;
+    case 2: desconto = 0.05; forma = 'Débito'; break;
+    case 3: desconto = 0;    forma = 'Crédito'; break;
+  }
+  const final = valor * (1 - desconto);
+  el.className = 'result ok';
+  el.textContent = `✅ ${forma} — Desconto: R$ ${(valor * desconto).toFixed(2)} — Valor final: R$ ${final.toFixed(2)}`;
+}
+</script>
+</body>
+</html>
